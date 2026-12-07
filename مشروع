@@ -1,0 +1,38 @@
+enum class UserRole {
+    SUBSCRIBER,     // مشترك
+    COLLECTOR,      // محصّل عدادات
+    ACCOUNTANT,     // محاسب
+    ADMIN           // مشرف التطبيق
+}
+
+data class AppSettings(
+    val appName: String = "مشروع مياه القرية",
+    val unitPrice: Double = 500.0,
+    val monthlySubscription: Double = 200.0,
+    val complaintsPhone: String = "770000000",
+    val projectRules: String = "1. سداد الفواتير خلال 15 يوماً من تاريخ الإصدار.\n2. الإبلاغ الفوري عن أي عطل أو تسريب في العداد.",
+    val operatingSchedule: String = "السبت - الاثنين - الأربعاء: من 6:00 صباحاً حتى 11:00 صباحاً."
+)
+
+data class EmployeeAccount(
+    val id: String,
+    val name: String,
+    val username: String,
+    val role: UserRole, // COLLECTOR أو ACCOUNTANT
+    val isActive: Boolean = true
+)
+
+data class WaterInvoice(
+    val invoiceId: String,
+    val subscriberName: String,
+    val subscriberPhone: String,
+    val previousReading: Int,
+    val currentReading: Int,
+    val unitPrice: Double,
+    val monthlyFee: Double,
+    val isPaid: Boolean = false,
+    val issuedBy: String
+) {
+    val consumedUnits: Int get() = (currentReading - previousReading).coerceAtLeast(0)
+    val totalAmount: Double get() = (consumedUnits * unitPrice) + monthlyFee
+}
